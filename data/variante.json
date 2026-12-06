@@ -173,8 +173,8 @@
       ],
       "counts": {
         "Grilă": 20,
-        "Deschis": 5,
-        "Speță": 0
+        "Deschis": 4,
+        "Speță": 1
       },
       "punctajSubiecte": null,
       "punctajComplet": false,
@@ -330,8 +330,8 @@
       ],
       "counts": {
         "Grilă": 20,
-        "Deschis": 4,
-        "Speță": 0
+        "Deschis": 3,
+        "Speță": 1
       },
       "punctajSubiecte": 9,
       "punctajComplet": true,
@@ -423,6 +423,36 @@
       "punctajDinOficiu": 1,
       "durataMinute": 180,
       "nota": "Pentru cei 10 itemi marcați drept grile, documentul conține numai răspunsul corect, fără variantele greșite; simulatorul îi tratează ca răspunsuri scurte și autoevaluare."
+    },
+    {
+      "id": "v14",
+      "titlu": "Set suplimentar – 12 întrebări deschise (SITE 2)",
+      "data": null,
+      "an": null,
+      "itemIds": [
+        "q199",
+        "q200",
+        "q201",
+        "q202",
+        "q203",
+        "q204",
+        "q205",
+        "q206",
+        "q207",
+        "q208",
+        "q209",
+        "q210"
+      ],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 12,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180,
+      "nota": "Sursa indică 3 ore de lucru, 9 puncte pentru subiecte și 1 punct din oficiu."
     }
   ]
 }
