@@ -3,13 +3,16 @@
   const CJ=window.CJ,U=CJ.U,S=CJ.S,esc=U.esc;
   function randare(cont,P,sub){
     if(sub)return cititor(cont,P,sub);
-    let viu=true;
+    let viu=true,acteCurente=[],rafraMarcaje=()=>{};
+    const onChange=e=>{const x=e.target.closest('input[data-id]');if(!x)return;const D=S.d();if(x.checked)D.parcurs[x.dataset.id]=true;else delete D.parcurs[x.dataset.id];S.save();const n=acteCurente.filter(a=>D.parcurs[a.id]).length,el=cont.querySelector('#b-n'),pr=cont.querySelector('#b-p');if(el)el.textContent=n+' din '+acteCurente.length;if(pr)pr.value=n};
+    const onClick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const D=S.d(),l=D.marcaje[b.dataset.a];if(!Array.isArray(l))return;const k=l.findIndex(x=>x&&x.b===+b.dataset.b);if(k>=0){l.splice(k,1);S.save();rafraMarcaje()}};
+    cont.addEventListener('change',onChange);cont.addEventListener('click',onClick);
     async function lista(){
       cont.innerHTML='<p class="stare incarca" role="status">Se încarcă lista actelor…</p>';
       let acte;
       try{acte=await CJ.Surse.acte()}catch(e){U.eroare(cont,'Lista actelor nu a putut fi încărcată: '+e.message,lista);return}
       if(!viu)return;
-      const D=S.d(),tot=acte.length,gata=()=>acte.filter(a=>D.parcurs[a.id]).length;
+      acteCurente=acte;const D=S.d(),tot=acte.length,gata=()=>acte.filter(a=>D.parcurs[a.id]).length;
       const ultim=acte.filter(a=>D.pozitie[a.id]&&D.pozitie[a.id].b>3).sort((a,b)=>D.pozitie[b.id].ts-D.pozitie[a.id].ts)[0];
       cont.innerHTML=`<section class="pagina"><h1 tabindex="-1">Bibliografie</h1>
         <div class="progres"><div><strong id="b-n">${gata()} din ${tot}</strong> acte parcurse</div><progress id="b-p" max="${tot}" value="${gata()}" aria-label="Progres general"></progress></div>
@@ -21,12 +24,10 @@
         const g=acte.filter(a=>(D.marcaje[a.id]||[]).length);
         cont.querySelector('#mk-l').innerHTML=g.length?g.map(a=>`<h3>${esc(a.titlu)}</h3><ul class="lst">${D.marcaje[a.id].slice().sort((x,y)=>x.b-y.b).map(m=>`<li><a href="#bibliografie/${esc(a.id)}?b=${m.b}">${esc(m.t)}</a><button type="button" class="btn ic" data-a="${esc(a.id)}" data-b="${m.b}" aria-label="Șterge marcajul">✕</button></li>`).join('')}</ul>`).join(''):'<p class="mic">Nu ai marcaje încă. Deschide un act și apasă ☆ lângă un articol sau selectează text și alege „Marcaj”.</p>';
       };
-      mk();
-      cont.addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;if(c.checked)D.parcurs[c.dataset.id]=true;else delete D.parcurs[c.dataset.id];S.save();cont.querySelector('#b-n').textContent=gata()+' din '+tot;cont.querySelector('#b-p').value=gata()});
-      cont.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const l=D.marcaje[b.dataset.a],k=l.findIndex(x=>x.b===+b.dataset.b);if(k>=0)l.splice(k,1);S.save();mk()});
+      rafraMarcaje=mk;mk();
     }
     lista();
-    return{destroy(){viu=false}};
+    return{destroy(){viu=false;cont.removeEventListener('change',onChange);cont.removeEventListener('click',onClick)}};
   }
   async function cititor(cont,P,id){
     let ctl=null,viu=true;
