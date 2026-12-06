@@ -84,9 +84,9 @@
     async function load(){
       cont.innerHTML='<section class="pagina modul-proba"><h1 tabindex="-1">'+esc(S.titlu)+'</h1>'+(S.sub?'<p class="subtitlu">'+esc(S.sub)+'</p>':'')+'<p class="stare incarca" role="status">Se încarcă toate materialele…</p></section>';
       try{
-        const j=await CJ.Surse.json(S.fisier);if(!viu)return;elemente=Array.isArray(j.elemente)?j.elemente:[];
+        const [j,v]=await Promise.all([CJ.Surse.json(S.fisier),CJ.Surse.json('data/variante.json')]);if(!viu)return;elemente=Array.isArray(j.elemente)?j.elemente:[];const nrVariante=Array.isArray(v.variante)?v.variante.length:0;
         const root=cont.querySelector('.modul-proba');
-        root.querySelector('.stare').outerHTML='<p class="subtitlu">'+elemente.length+' materiale din 13 variante și seturi suplimentare. Răspunsurile sunt ascunse până când alegi să deschizi baremul.</p><label class="modul-cautare">Caută după enunț, articol sau concurs<input id="mod-q" type="search" placeholder="Ex.: art. 174, prescripție, competență…" autocomplete="off"></label><p class="mic" id="mod-count" aria-live="polite"></p><div id="mod-list"></div><p class="banca-nota">Materiale istorice extrase din bareme. Răspunsurile nu sunt certificate ca fiind conforme cu forma actuală a legislației.</p>';
+        root.querySelector('.stare').outerHTML='<p class="subtitlu">'+elemente.length+' materiale în banca de pregătire, organizate în '+nrVariante+' variante și seturi. Răspunsurile sunt ascunse până când alegi să deschizi baremul.</p><label class="modul-cautare">Caută după enunț, articol sau concurs<input id="mod-q" type="search" placeholder="Ex.: art. 174, prescripție, competență…" autocomplete="off"></label><p class="mic" id="mod-count" aria-live="polite"></p><div id="mod-list"></div><p class="banca-nota">Materiale istorice extrase din bareme. Răspunsurile nu sunt certificate ca fiind conforme cu forma actuală a legislației.</p>';
         const q=root.querySelector('#mod-q');
         const draw=()=>{
           const term=U.foldFast(query.trim());
