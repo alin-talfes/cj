@@ -1,1 +1,183 @@
-{ "versiune": 1, "blocuri": [] }
+{
+  "versiune": 1,
+  "blocuri": [
+    {
+      "tip": "titlu",
+      "nivel": 2,
+      "text": "Anunțul de concurs nr. 49189/ANP/03.12.2026"
+    },
+    {
+      "tip": "paragraf",
+      "text": "ANP a anunțat 6 posturi vacante de ofițer (consilier juridic), prin trecerea agenților în corpul ofițerilor. Candidații se pot înscrie pentru un singur post."
+    },
+    {
+      "tip": "titlu",
+      "nivel": 3,
+      "text": "Condiții obligatorii cumulative"
+    },
+    {
+      "tip": "lista",
+      "elemente": [
+        "Apt medical și apt la testarea psihologică.",
+        "Vechime efectivă în poliția penitenciară de minimum 2 ani.",
+        "Fără sancțiune disciplinară activă și fără punere la dispoziție, cu excepția celor rămași neîncadrați din cauze neimputabile.",
+        "Calificativ de cel puțin «foarte bun» la ultima evaluare anuală.",
+        "Îndeplinirea condițiilor specifice postului."
+      ]
+    },
+    {
+      "tip": "titlu",
+      "nivel": 3,
+      "text": "Dosarul de candidat și termene"
+    },
+    {
+      "tip": "lista",
+      "elemente": [
+        "Cerere de înscriere cu o singură opțiune pentru un singur post și acord pentru înregistrarea audio/audiovideo a interviului; lipsa acordului împiedică participarea.",
+        "Copie act de identitate și, dacă este cazul, documentele privind schimbarea numelui.",
+        "CV în model european.",
+        "Diploma de licență și foaia matricolă sau adeverință valabilă; pentru studii din străinătate, documente de echivalare.",
+        "Adeverință privind funcțiile ocupate și îndeplinirea condițiilor obligatorii cumulative.",
+        "Acordul privind prelucrarea datelor și, după caz, alte documente justificative."
+      ]
+    },
+    {
+      "tip": "paragraf",
+      "text": "Termenul-limită de depunere a dosarelor complete: 24.12.2026, ora 15:00. Prima probă nu se desfășoară mai devreme de 18.01.2027. Anunțul precizează că modificările legislative intervenite după data publicării sale nu vor fi avute în vedere la probe."
+    },
+    {
+      "tip": "atentionare",
+      "nivel": "info",
+      "titlu": "Versiunea legislației pentru concurs",
+      "text": "Potrivit anunțului, modificările legislative intervenite după 03.12.2026 nu sunt avute în vedere la probe. Această precizare privește concursul descris de anunț."
+    },
+    {
+      "tip": "titlu",
+      "nivel": 2,
+      "text": "Condiții specifice și probe"
+    },
+    {
+      "tip": "lista",
+      "elemente": [
+        "Studii superioare cu diplomă de licență în ramura științe juridice, domeniul drept.",
+        "Cunoștințe de operare calculator nivel I, verificate prin probă practică eliminatorie.",
+        "Autorizație de acces la informații clasificate conform nivelului postului, specific fiecărei unități."
+      ]
+    },
+    {
+      "tip": "paragraf",
+      "text": "Dacă persoana nu are calitatea de consilier juridic definitiv, la debutul în carieră urmează un stagiu de pregătire profesională de 2 ani, potrivit notei din documentul de condiții și bibliografie, care trimite la art. 12 din Legea nr. 514/2003."
+    },
+    {
+      "tip": "lista",
+      "ordonata": true,
+      "elemente": [
+        "Proba practică de verificare a abilităților de utilizare a calculatorului.",
+        "Interviul.",
+        "Proba scrisă pentru examinarea cunoștințelor specifice postului."
+      ]
+    },
+    {
+      "tip": "titlu",
+      "nivel": 2,
+      "text": "Bibliografie și tematică – cele 12 poziții din anexa nr. 2"
+    },
+    {
+      "tip": "lista",
+      "ordonata": true,
+      "elemente": [
+        "Legea nr. 254/2013: Titlul III – Cap. I, Cap. III și Cap. V; Titlul VI – Infracțiuni și contravenții.",
+        "HG nr. 1518/2024 privind organizarea, funcționarea și atribuțiile ANP – integral.",
+        "Legea nr. 287/2009 – Codul civil: Cartea a V-a, Titlul II, Cap. I – Contractul; Cartea a VI-a, Titlul I – Prescripția extinctivă și Titlul III – Calculul termenelor.",
+        "Legea nr. 134/2010 – Codul de procedură civilă: Cartea I, Titlurile II–IV în limitele indicate în anexă; Cartea a II-a, Titlurile I și II; Cartea a V-a, Titlurile I–III.",
+        "OUG nr. 57/2019 – Codul administrativ: Partea a V-a, Titlul I.",
+        "Legea nr. 554/2004 a contenciosului administrativ – integral.",
+        "Legea nr. 98/2016: Cap. III și Cap. V, Secțiunea a 2-a.",
+        "Legea nr. 101/2016: Cap. III, Cap. IV și Cap. VI.",
+        "Legea nr. 85/2014: Titlul II, Cap. I, Secțiunile 3 și 4.",
+        "Legea nr. 514/2003 privind organizarea și exercitarea profesiei de consilier juridic – integral.",
+        "Legea nr. 24/2000: Cap. I, II, III – Secțiunea 4 și Cap. IV.",
+        "Legea nr. 145/2019 privind statutul polițiștilor de penitenciare – integral."
+      ]
+    },
+    {
+      "tip": "atentionare",
+      "nivel": "info",
+      "titlu": "Delimitarea tematicii",
+      "text": "Lista redă tematica din documentul concursului încărcat. Pentru delimitarea exactă a capitolelor și secțiunilor, documentul «Condiții și bibliografie» rămâne reperul primar."
+    },
+    {
+      "tip": "titlu",
+      "nivel": 2,
+      "text": "Prezentarea generală a postului – ofițer consilier juridic"
+    },
+    {
+      "tip": "lista",
+      "elemente": [
+        "Reprezintă unitatea și promovează acțiuni în justiție pentru apărarea drepturilor și intereselor acesteia.",
+        "Întocmește actele în dosarele repartizate, le depune în termene și formulează apărări de fond sau procedurale; după caz, asigură reprezentarea convențională.",
+        "Propune delegarea dreptului de reprezentare și redactează delegația/împuternicirea.",
+        "Asigură prezența în instanță când dispune conducerea unității.",
+        "Întocmește și gestionează dosarele și urmărește soluțiile pronunțate.",
+        "Analizează oportunitatea căilor de atac și întocmește actele sau propune neatacarea hotărârilor când nu este în interesul instituției.",
+        "Face demersuri pentru executarea hotărârilor, îndeplinirea obligațiilor unității și încasarea creanțelor.",
+        "Propune soluționarea amiabilă a litigiilor.",
+        "Întocmește alte acte procedurale privind reprezentarea intereselor unității.",
+        "Verifică legalitatea măsurilor de natură să angajeze răspunderea patrimonială a directorului, ca ordonator terțiar de credite.",
+        "Avizează legalitatea actelor administrative emise de director și a clauzelor convențiilor.",
+        "Acordă asistență juridică și întocmește puncte de vedere privind interpretarea și aplicarea normelor la situații concrete.",
+        "Participă, la dispoziția conducerii, la negocierea contractelor și acordurilor."
+      ]
+    },
+    {
+      "tip": "titlu",
+      "nivel": 2,
+      "text": "Metodologia interviului și proba practică"
+    },
+    {
+      "tip": "titlu",
+      "nivel": 3,
+      "text": "Interviul"
+    },
+    {
+      "tip": "lista",
+      "elemente": [
+        "Interviul urmărește potențialul candidatului de a face față postului și mediului de lucru, prin raportare la profilul psihoprofesional.",
+        "Se desfășoară pe baza unui ghid întocmit de comisia de concurs; ghidul cuprinde cerințe psihoprofesionale, definiții, întrebări și/sau spețe și structura interviului.",
+        "Spețele sunt situații ipotetice, în termeni accesibili, din activitatea practică specifică domeniului postului.",
+        "Întrebările trebuie să fie deschise, clare și scurte, pe cât posibil fără răspuns DA/NU și fără sugerarea răspunsului.",
+        "Evaluarea se face prin raportare la profilul psihoprofesional, nu prin comparație cu ceilalți candidați.",
+        "Rezultatul este ADMIS/RESPINS; decizia se ia în unanimitate sau, în lipsa unanimității, prin majoritate simplă; la egalitate decide președintele."
+      ]
+    },
+    {
+      "tip": "paragraf",
+      "text": "Repere metodologice: art. 4–8 (scop, profil, ghid și spețe), art. 10 (etapele interviului), art. 14 (adresarea întrebărilor și spețelor), art. 20–23 (evaluarea și rezultatul)."
+    },
+    {
+      "tip": "titlu",
+      "nivel": 3,
+      "text": "Proba practică – nivelul I"
+    },
+    {
+      "tip": "lista",
+      "elemente": [
+        "Utilizarea computerului și gestionarea fișierelor.",
+        "Informație și comunicare.",
+        "Editare text.",
+        "Calcul tabelar.",
+        "Prezentări."
+      ]
+    },
+    {
+      "tip": "paragraf",
+      "text": "Metodologia distinge nivelul I și nivelul II; condiția specifică din documentul de concurs indică nivelul I. Pentru exerciții concrete, trebuie consultate normele și baremele probei practice."
+    },
+    {
+      "tip": "atentionare",
+      "nivel": "info",
+      "titlu": "Notă documentară",
+      "text": "Această pagină organizează informațiile esențiale din cele patru fișiere încărcate. Nu înlocuiește documentele oficiale integrale și nu modifică termenele sau condițiile din anunț."
+    }
+  ]
+}
