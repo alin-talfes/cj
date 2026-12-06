@@ -34,7 +34,7 @@
     const $=s=>cont.querySelector(s),doc=$('#c-doc'),stare=$('#c-stare'),bars=$('.cit-bars'),dlg=$('#c-dlg');
     const on=(t,e,f,op)=>{t.addEventListener(e,f,op);cleanup.push(()=>t.removeEventListener(e,f,op))};
     const ro=new ResizeObserver(()=>{const c=$('.cit');if(c&&!ctx.dead)c.style.setProperty('--bars-h',bars.offsetHeight+'px')});ro.observe(bars);cleanup.push(()=>ro.disconnect());
-    const D=()=>S.d(),lista=k=>D()[k][id]||(D()[k][id]=[]);
+    const D=()=>S.d(),lista=k=>{const v=D()[k][id];return Array.isArray(v)?v:(D()[k][id]=[])};
     const et=i=>{const t=ctx.blocks[i].textContent.replace(/\s+/g,' ').trim();return t.length>90?t.slice(0,87)+'…':t};
 
     /* ---------- încărcare ---------- */
@@ -166,7 +166,11 @@
 
     /* ---------- evidențieri ---------- */
     function aplicaHl(){
-      lista('evidentieri').forEach(r=>{const b=ctx.blocks[r.b];if(!b||b.textContent.slice(r.s,r.e)!==r.x)return;U.wrap(b,r.s,r.e,'hl hl-'+r.c,{'data-g':r.g})});
+      lista('evidentieri').forEach(r=>{
+        if(!r||!Number.isInteger(r.b)||!Number.isInteger(r.s)||!Number.isInteger(r.e)||r.s<0||r.e<=r.s||!Number.isInteger(r.c)||r.c<0||r.c>=CULORI.length||typeof r.x!=='string'||typeof r.g!=='string')return;
+        const b=ctx.blocks[r.b];if(!b||r.e>b.textContent.length||b.textContent.slice(r.s,r.e)!==r.x)return;
+        U.wrap(b,r.s,r.e,'hl hl-'+r.c,{'data-g':r.g});
+      });
     }
     const bloc=n=>{const e=n.nodeType===1?n:n.parentElement;return e&&e.closest('[data-i]')};
     const offs=(b,n,o)=>{const r=document.createRange();r.selectNodeContents(b);r.setEnd(n,o);return r.toString().length};
