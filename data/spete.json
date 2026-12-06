@@ -1,1 +1,17 @@
-{ "versiune": 1, "elemente": [] }
+{
+  "versiune": 1,
+  "elemente": [
+    {
+      "titlu": "Speța 1 – Acțiune în despăgubiri și declinarea competenței",
+      "text": "Sursa: baremul definitiv – Penitenciarul Drobeta-Turnu Severin, 09.05.2025. Reclamantul AB, deținut în Penitenciarul Focșani, a cerut Judecătoriei Focșani obligarea penitenciarului la plata a 50.000 euro daune materiale și morale, invocând încălcarea dreptului la relațiile cu familia, deoarece ANP nu i-a aprobat participarea la înhumarea mamei. La primul termen, cu părțile legal citate, instanța a declinat competența în favoarea judecătorului de supraveghere, considerând că litigiul privește un drept din Legea nr. 254/2013.\nCerințe: (1) Declinarea a fost corectă? Motivați elementele de nulitate. (2) Ce soluție poate pronunța judecătorul de supraveghere?\nRepere din barem: declinarea nu a fost corectă; baremul invocă art. 94 alin. (1) lit. k) CPC privind cererile evaluabile în bani până la 200.000 lei inclusiv; cadrul procesual trebuia stabilit corect, inclusiv prin raportare la art. 78 CPC; obiectul nu era o contestație privind drepturile din capitolul V al Legii nr. 254/2013; declinarea se pronunță prin sentință motivată, potrivit art. 132 alin. (3) CPC, nu prin încheiere. Pentru a doua cerință, baremul indică înaintarea dosarului la secția civilă a Tribunalului Vrancea, raportat la valoarea pretențiilor și obiectul cauzei. Reperele sunt reproduse din baremul istoric și trebuie confruntate cu normele aplicabile."
+    },
+    {
+      "titlu": "Speța 2 – Cercetarea disciplinară a unui membru al comisiei",
+      "text": "Sursa: baremul definitiv – Penitenciarul Drobeta-Turnu Severin, 09.05.2025. Comisia de disciplină a Penitenciarului X este sesizată la 04.07.2024 de agentul Y împotriva ofițerului Z, membru titular al comisiei, pentru o faptă pretins săvârșită la 27.12.2023. La 05.07.2024 comisia îl înlocuiește pe Z cu un supleant și începe administrarea probatoriului. Sunt audiați sesizatorul și martorii, dar nu și Z, pe motiv că ar fi incompatibil ca membru al comisiei. Referatul este întocmit la 20.10.2024; actul administrativ este emis la 20.11.2024 și comunicat la 26.11.2024.\nCerință: identificați și argumentați cel puțin 5 erori în procedura de sancționare, prin raportare la Legea nr. 145/2019.\nRepere din barem: sesizarea privind un membru al comisiei impunea verificări prealabile potrivit art. 173 alin. (3); dacă rezultau indicii suficiente, se începea cercetarea potrivit art. 174 alin. (1); trebuiau citați polițistul vizat și sesizatorul; citarea trebuia făcută cu cel puțin 3 zile lucrătoare înainte (art. 174 alin. (3)); odată cu citația trebuiau comunicate copia sesizării și înscrisurile, sub sancțiunea nulității (art. 174 alin. (7)); trebuia asigurat accesul la documentele comisiei (art. 175 alin. (2)); ascultarea persoanei cercetate și verificarea apărărilor erau obligatorii (art. 176 alin. (2)); audierea trebuia consemnată în scris (art. 177 alin. (1)); baremul mai indică termenele actului de sancționare din art. 184 alin. (5). Lista nu este exhaustivă."
+    },
+    {
+      "titlu": "Metodă de rezolvare a unei spețe",
+      "text": "1. Izolează faptele relevante și cronologia. 2. Identifică problema juridică și normele aplicabile. 3. Verifică competența, procedura, termenele și sancțiunile procedurale. 4. Aplică norma fiecărui fapt concret. 5. Formulează o concluzie distinctă pentru fiecare cerință. 6. Arată când concluzia depinde de un fapt care nu este precizat."
+    }
+  ]
+}
