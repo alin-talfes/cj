@@ -2,7 +2,7 @@
 
 Platformă de învățare ca **site static** (HTML + CSS + JavaScript vanilla, fără backend și fără build), publicată prin GitHub Pages. Interfața este în limba română.
 
-Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză – întrebări deschise**, **Spețe probă scrisă**, **Simulare probă scrisă**. Banca istorică include 177 de subiecte extrase din 11 concursuri (2021–2025): 110 grile, 63 întrebări deschise și 4 spețe. Descrierea postului organizează cele patru documente ale concursului din decembrie 2026.
+Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză – întrebări deschise**, **Spețe probă scrisă**, **Simulare probă scrisă**. Banca de pregătire include 198 de subiecte: 120 itemi de grilă (110 cu variante A/B/C și 10 fără distractori în documentul-sursă), 74 întrebări deschise și 4 spețe, din 11 concursuri istorice (2021–2025) și două seturi suplimentare. Descrierea postului organizează cele patru documente ale concursului din decembrie 2026.
 
 ## Rulare locală
 ```
@@ -85,10 +85,10 @@ Ambele surse folosesc același cititor: cuprins lateral, dimensiune text, mod lu
 
 ## Banca de subiecte și simulatorul
 
-- `data/grile.json`: 110 grile, cu variantele de răspuns și cheia din barem acolo unde este disponibilă.
-- `data/sinteza.json`: 63 întrebări deschise, cu răspunsurile reproduse din baremele istorice.
+- `data/grile.json`: 120 itemi de grilă; 110 au variantele de răspuns și cheia din barem, iar 10 provin dintr-o grilă de corectare fără distractori și se exersează ca răspuns scurt.
+- `data/sinteza.json`: 74 întrebări deschise, cu răspunsurile reproduse din baremele istorice.
 - `data/spete.json`: 4 spețe, cu enunț și reperele/baremul disponibil.
-- `data/variante.json`: 11 variante de concurs și identificatorii subiectelor în ordinea sursei.
+- `data/variante.json`: 13 variante/seturi și identificatorii subiectelor în ordinea sursei.
 
 Secțiunile de categorie au căutare după enunț, articol și concurs și țin baremul ascuns până la deschidere. Ruta `#simulare` permite selectarea unei variante istorice, cronometrare de 180 de minute, salvarea locală a răspunsurilor, predare și afișarea rezultatului. Grilele cu cheie sunt corectate automat. Răspunsurile deschise și spețele sunt autoevaluate de candidat prin compararea cu baremul; aplicația nu pretinde că poate nota automat răspunsuri juridice libere.
 
