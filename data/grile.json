@@ -1,1 +1,53 @@
-{ "versiune": 1, "elemente": [] }
+{
+  "versiune": 1,
+  "elemente": [
+    {
+      "titlu": "Grilă de corectare – 10 itemi",
+      "text": "Sursa: «Grila_Of_Consilier_Juridic_2.docx». Documentul furnizează răspunsurile corecte și punctajul, dar nu este o variantă completă cu toate opțiunile A/B/C."
+    },
+    {
+      "titlu": "1. Contract administrativ – soluția instanței",
+      "text": "Conform art. 18 alin. (4) din Legea nr. 554/2004, când obiectul acțiunii îl formează un contract administrativ, instanța poate: a) obliga autoritatea publică să încheie contractul la care reclamantul este îndrituit. (0,50 p)"
+    },
+    {
+      "titlu": "2. Plimbarea în aer liber",
+      "text": "Conform art. 67 din Legea nr. 254/2013, plimbarea zilnică în aer liber este de: b) minimum 1 oră. (0,50 p)"
+    },
+    {
+      "titlu": "3. Intrarea în vigoare a legilor și ordonanțelor",
+      "text": "Conform art. 12 din Legea nr. 24/2000: c) la 3 zile de la publicarea în Monitorul Oficial sau la o dată ulterioară prevăzută în text. (0,50 p)"
+    },
+    {
+      "titlu": "4. Contestația împotriva încheierii judecătorului de supraveghere",
+      "text": "Conform art. 56 alin. (9) din Legea nr. 254/2013: b) 5 zile de la comunicarea încheierii. (0,50 p)"
+    },
+    {
+      "titlu": "5. Recursul incident",
+      "text": "Conform art. 491 coroborat cu art. 472 alin. (1) și art. 474 alin. (1) CPC: c) de către intimat, odată cu întâmpinarea la recursul principal. (0,50 p)"
+    },
+    {
+      "titlu": "6. Stagiul minim pentru inspector principal",
+      "text": "Potrivit art. 27 lit. A din Legea nr. 293/2004: a) 3 ani. (0,50 p). Atenție: itemul citează Legea nr. 293/2004, act normativ istoric."
+    },
+    {
+      "titlu": "7. Primirea cererii în contencios administrativ",
+      "text": "Conform art. 13 alin. (1) din Legea nr. 554/2004: b) citarea părților, instanța putând cere autorității emitente să comunice de urgență actul atacat. (0,50 p)"
+    },
+    {
+      "titlu": "8. Plângerea prealabilă împotriva actului administrativ normativ",
+      "text": "Conform art. 7 alin. (1^1) din Legea nr. 554/2004: c) oricând. (0,50 p)"
+    },
+    {
+      "titlu": "9. Radierea sancțiunii disciplinare",
+      "text": "Conform art. 75 alin. (1) din Legea nr. 293/2004: b) în termen de 6 luni de la data aplicării. (0,50 p). Atenție: itemul citează Legea nr. 293/2004, act normativ istoric."
+    },
+    {
+      "titlu": "10. Modificarea cererii de chemare în judecată",
+      "text": "Potrivit art. 204 CPC, reclamantul poate modifica cererea și propune noi dovezi: a) numai până la primul termen la care acesta este legal citat. (0,50 p)"
+    },
+    {
+      "titlu": "Atenționare privind actualitatea grilelor istorice",
+      "text": "Unele itemuri fac trimitere la Legea nr. 293/2004 sau la alte reglementări istorice. Formulările și răspunsurile sunt păstrate ca material de concurs anterior, nu ca validare a dreptului în vigoare. Raportează pregătirea la bibliografia concursului din 03.12.2026."
+    }
+  ]
+}
