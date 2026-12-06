@@ -7,11 +7,12 @@
     {id:'interviu',eticheta:'Interviu',titlu:'Interviu'},
     {id:'grile',eticheta:'Grile probă scrisă',titlu:'Grile probă scrisă'},
     {id:'sinteza',eticheta:'Sinteză probă scrisă',titlu:'Sinteză probă scrisă (întrebări deschise)'},
-    {id:'spete',eticheta:'Spețe probă scrisă',titlu:'Spețe probă scrisă'}
+    {id:'spete',eticheta:'Spețe probă scrisă',titlu:'Spețe probă scrisă'},
+    {id:'simulare',eticheta:'Simulare probă scrisă',titlu:'Simulare probă scrisă'}
   ];
   const IMPLICIT='descrierea-postului';
   const VIEW={'descrierea-postului':(c,p)=>CJ.Postul.randare(c,p),bibliografie:(c,p,s)=>CJ.Bibliografie.randare(c,p,s),cautare:(c,p)=>CJ.Cautare.randare(c,p)};
-  ['interviu','grile','sinteza','spete'].forEach(i=>VIEW[i]=(c,p,s)=>CJ.Sectiuni.randare(c,p,s,i));
+  ['interviu','grile','sinteza','spete','simulare'].forEach(i=>VIEW[i]=(c,p,s)=>CJ.Sectiuni.randare(c,p,s,i));
   let cur=null,tok=0;
   function parse(){
     const h=location.hash.replace(/^#/,'');
