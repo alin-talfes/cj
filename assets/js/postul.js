@@ -3,7 +3,7 @@
   const CJ=window.CJ,U=CJ.U,esc=U.esc;
   let stare=null,pr=null;
   /* Respinge URL-uri protocol-relative și scheme nepermise; acceptă doar linkuri web, mailto și căi locale. */
-  const urlOk=u=>typeof u==='string'&&!/[\\u0000-\\u0020]/.test(u)&&(/^(https?:\\/\\/|mailto:|\\/(?!\\/)|\\.\\.?\\/|#)/i.test(u));
+  const urlOk=u=>typeof u==='string'&&!/[\u0000-\u0020]/.test(u)&&(/^(https?:\/\/|mailto:|\/(?!\/)|\.\.?\/|#)/i.test(u));
   const txt=t=>esc(t);
   function blocuriHtml(B){
     const out=[];
@@ -19,7 +19,7 @@
         default:console.warn('descrierea-postului.json: bloc necunoscut la poziția '+(k+1)+' (tip: '+b.tip+')');
       }
     });
-    return out.join('\\n');
+    return out.join('\n');
   }
   async function incarca(){
     if(stare)return stare;
@@ -27,7 +27,7 @@
     pr=(async()=>{
       const s={blocuri:[],docx:[],eroare:null};
       try{const j=await CJ.Surse.json('data/descrierea-postului.json');if(j&&Array.isArray(j.blocuri))s.blocuri=j.blocuri;else if(j&&j.blocuri!==undefined)throw new Error('„blocuri” trebuie să fie o listă.')}catch(e){s.eroare='data/descrierea-postului.json: '+e.message}
-      try{const m=await CJ.Surse.json('docs/postul/manifest.json');if(Array.isArray(m))s.docx=m.filter(x=>x&&typeof x.fisier==='string'&&/\\.docx$/i.test(x.fisier)).sort((a,b)=>(+a.ordine||0)-(+b.ordine||0));else throw new Error('manifestul trebuie să fie o listă.')}catch(e){s.eroare=(s.eroare?s.eroare+' | ':'')+'docs/postul/manifest.json: '+e.message}
+      try{const m=await CJ.Surse.json('docs/postul/manifest.json');if(Array.isArray(m))s.docx=m.filter(x=>x&&typeof x.fisier==='string'&&/\.docx$/i.test(x.fisier)).sort((a,b)=>(+a.ordine||0)-(+b.ordine||0));else throw new Error('manifestul trebuie să fie o listă.')}catch(e){s.eroare=(s.eroare?s.eroare+' | ':'')+'docs/postul/manifest.json: '+e.message}
       stare=s;return s;
     })();
     try{return await pr}finally{pr=null}
@@ -36,7 +36,7 @@
     const s=await incarca();let h=blocuriHtml(s.blocuri);
     for(const d of s.docx){
       const x=await CJ.Surse.docx(CJ.Surse.url('docs/postul',d.fisier),'postul:'+d.id);
-      h+=(s.docx.length>1?`\\n<h2>${esc(d.titlu||d.fisier)}</h2>\\n`:'\\n')+x;
+      h+=(s.docx.length>1?`\n<h2>${esc(d.titlu||d.fisier)}</h2>\\n`:'\n')+x;
     }
     return h;
   }
