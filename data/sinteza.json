@@ -1,1 +1,49 @@
-{ "versiune": 1, "elemente": [] }
+{
+  "versiune": 1,
+  "elemente": [
+    {
+      "titlu": "Set de subiecte deschise – 9 cerințe",
+      "text": "Sursa: «Subiecte_si_grila_Of_Consilier_Juridic_1.docx». Fiecare cerință are 1 punct; se acordă 1 punct din oficiu; timpul maxim indicat este de 3 ore. Răspunsurile și articolele sunt redate din baremul sursă, inclusiv referințele istorice."
+    },
+    {
+      "titlu": "1. Enumerați 10 drepturi ale funcționarilor publici cu statut special din sistemul penitenciar.",
+      "text": "Baremul indică art. 36 din Legea nr. 293/2004 și acordă 0,10 p pentru fiecare drept, maximum 10. Lista sursă cuprinde: salariu lunar; ajutoare și alte drepturi bănești; uniformă, echipament, hrană și asistență medicală/psihologică; locuințe de serviciu și de intervenție; concedii și învoiri; primă de concediu; concedii medicale și pentru creșterea copilului; bilete de odihnă/tratament/recuperare; pensii; indemnizații de instalare, mutare, delegare/detașare și cazare; decontarea transportului; încadrarea în condiții de muncă; portul armamentului; despăgubiri pentru vătămări în exercitarea atribuțiilor; tratament medical în străinătate în condițiile legii; consultanță juridică prin avocat în cazurile prevăzute. Se punctează maximum 10 drepturi."
+    },
+    {
+      "titlu": "2. Cazurile prescripției extinctive de 1 an și 2 ani",
+      "text": "Barem: art. 2519 și art. 2520 Cod civil. Termen de 2 ani: dreptul la acțiune întemeiat pe raport de asigurare/reasigurare și dreptul la plata remunerației intermediarilor pentru serviciile prestate în baza contractului de intermediere. Termen de 1 an: acțiunile profesioniștilor din alimentație publică/hotelierilor pentru servicii; profesorilor/institutorilor/maeștrilor/artiștilor pentru lecții; medicilor/moașelor/asistentelor/farmaciștilor pentru vizite, operații sau medicamente; vânzătorilor cu amănuntul pentru mărfuri/furnituri; meșteșugarilor/artizanilor pentru munca lor; avocaților pentru onorarii și cheltuieli în condițiile speciale din text; notarilor și executorilor pentru sumele datorate pentru actele funcției; inginerilor, arhitecților, geodezilor, contabililor și altor liber-profesioniști pentru sumele cuvenite."
+    },
+    {
+      "titlu": "3. Evidența și destinația sumelor de bani ale persoanelor condamnate",
+      "text": "Barem: art. 70 din Legea nr. 254/2013. Sumele sunt evidențiate în fișa contabilă nominală a persoanelor condamnate. Pot fi folosite pentru petiționare, corespondență și convorbiri telefonice; fotocopierea documentelor de interes personal; examenul medical prevăzut de lege; derularea contractului de asigurare; repararea pagubelor produse bunurilor penitenciarului; recuperarea cheltuielilor avansate de administrație în condițiile legii; cumpărarea de bunuri, sprijinirea familiei sau scopuri similare; transportul la domiciliu la punerea în libertate; îndeplinirea obligațiilor civile stabilite prin hotărârea de condamnare."
+    },
+    {
+      "titlu": "4. Cinci categorii de informații exceptate de la accesul liber",
+      "text": "Barem: art. 12 din Legea nr. 544/2001. Categorii: informații din apărare, siguranță și ordine publică dacă sunt clasificate; informații despre deliberările autorităților și interesele economice/politice ale României dacă sunt clasificate; informații comerciale/financiare a căror publicitate afectează proprietatea intelectuală/industrială sau concurența loială; date personale; informații despre anchete penale sau disciplinare în condițiile legii; informații despre proceduri judiciare dacă publicitatea afectează procesul echitabil ori interesele legitime; informații a căror publicare prejudiciază măsurile de protecție a tinerilor. Se punctează maximum 5."
+    },
+    {
+      "titlu": "5. Momentul de la care curge termenul de 6 luni în contencios administrativ",
+      "text": "Barem: art. 11 alin. (1) din Legea nr. 554/2004. Termenul curge de la: comunicarea răspunsului la plângerea prealabilă; comunicarea refuzului nejustificat; expirarea termenului de soluționare a plângerii prealabile sau a cererii; expirarea termenului prevăzut la art. 2 alin. (1) lit. h), calculat de la comunicarea actului emis în soluționarea favorabilă; încheierea procesului-verbal de finalizare a concilierii pentru contractele administrative."
+    },
+    {
+      "titlu": "6. Criterii pentru stabilirea regimului de executare",
+      "text": "Barem: art. 39 alin. (2) din Legea nr. 254/2013. Criterii: durata pedepsei; gradul de risc; antecedentele penale; vârsta și starea de sănătate; conduita, inclusiv în detenții anterioare; nevoile și abilitățile pentru programe; disponibilitatea de muncă și participare la activități educative, culturale, terapeutice, psihologice, sociale, moral-religioase, școlare și de formare profesională. Se punctează maximum 5."
+    },
+    {
+      "titlu": "7. Elemente a căror lipsă atrage nulitatea cererii de chemare în judecată",
+      "text": "Barem: art. 196 alin. (1) CPC: numele și prenumele sau denumirea oricăreia dintre părți; obiectul cererii; motivele de fapt; semnătura părții sau a reprezentantului. 0,25 p pentru fiecare element."
+    },
+    {
+      "titlu": "8. Cinci interdicții ale funcționarilor publici cu statut special",
+      "text": "Baremul indică art. 49 din Legea nr. 293/2004: interdicția de a dispune, exercita, instiga ori tolera tortura sau tratamente inumane/degradante; de a primi ori solicita cadouri, bani, împrumuturi, valori sau servicii în considerarea calității oficiale; de a interveni pentru cereri/lucrări în afara competenței sau repartizării; de a folosi forța ori mijloacele de imobilizare în alte condiții decât cele legale; de a face parte din partide/organizații politice sau propagandă; de a adera la organizații interzise. Se punctează maximum 5."
+    },
+    {
+      "titlu": "9. Elementele actului de constituire ca parte civilă",
+      "text": "Baremul enumeră: natura pretențiilor; întinderea pretențiilor; motivele; probele, cu trimitere la art. 20 alin. (2). Atenție: documentul-sursă indică «Legea nr. 134/2010 – Noul Cod de Procedură Penală», deși Legea nr. 134/2010 este Codul de procedură civilă. Am păstrat această neconcordanță ca atare, fără corectare tacită."
+    },
+    {
+      "titlu": "Notă privind actualitatea",
+      "text": "Acest set este material istoric. Mai multe răspunsuri citează Legea nr. 293/2004. Folosește-l pentru a identifica tipurile de cerințe și structura răspunsului, nu ca sursă autonomă a dreptului în vigoare. Verifică separat concordanța cu bibliografia concursului actual."
+    }
+  ]
+}
