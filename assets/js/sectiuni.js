@@ -183,7 +183,7 @@
     function startClock(){
       if(timer)clearInterval(timer);
       const tick=()=>{if(!viu||!session||session.submitted)return;const left=session.expiresAt-Date.now();const el=cont.querySelector('#sim-clock');if(el)el.textContent=fmtTime(left);if(left<=0)submit(true);};
-      tick();timer=setInterval(tick,1000);
+      tick();if(!session.submitted)timer=setInterval(tick,1000);
     }
     function submit(auto){
       if(!session||session.submitted)return;
