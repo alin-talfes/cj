@@ -34,7 +34,7 @@ assets/js/cititor.js       cititorul (reutilizat pentru bibliografie ȘI pentru 
 assets/js/cautare.js       căutarea globală (index în memorie)
 assets/js/bibliografie.js  lista actelor, progres, „Marcajele mele”
 assets/js/postul.js        Descrierea postului (JSON + DOCX)
-assets/js/sectiuni.js      secțiunile „În curând” (citesc data/*.json)
+assets/js/sectiuni.js      banca de subiecte, modulele de pregătire și simulatorul
 assets/js/router.js        rute pe hash, ultima secțiune vizitată
 assets/js/app.js           antet, meniu hamburger, temă, date personale
 vendor/mammoth.browser.min.js   conversie DOCX → HTML (local, fără CDN)
@@ -94,7 +94,7 @@ Secțiunile de categorie au căutare după enunț, articol și concurs și țin 
 
 Varianta BAGR din 13.07.2023 este disponibilă pentru rezolvare, dar punctajele individuale lipsesc din matricea sursă, astfel că nu se calculează o notă finală pentru aceasta. Durata de 180 de minute este setarea simulatorului; verifică anunțul original pentru durata și condițiile fiecărei probe.
 
-**Limită documentară:** banca provine din `matrice_subiecte_concurs_cons_juridic.xlsx`, cu transcriere și clasificare extrase automat. Răspunsurile sunt istorice și nu au fost validate automat față de legislația actuală. O întrebare anulată în baremul-sursă este marcată și primește punctajul aferent tuturor candidaților.
+**Limită documentară:** banca principală provine din `matrice_subiecte_concurs_cons_juridic.xlsx`; au fost adăugate și seturile din `Subiecte_si_grila_Of_Consilier_Juridic_1.docx` și `Grila_Of_Consilier_Juridic_2.docx`. Transcrierea și o parte din clasificare au fost extrase automat. Răspunsurile sunt istorice și nu au fost validate automat față de legislația actuală. O întrebare anulată în baremul-sursă este marcată și primește punctajul aferent tuturor candidaților.
 
 ## Date personale
 Marcajele, notițele, evidențierile, progresul („Parcurs”) și ultima poziție de citire sunt în `localStorage`, pe fiecare dispozitiv. **Antet → Date personale** exportă/importă un fișier JSON. Importul **înlocuiește** datele din browser (cere confirmare).
@@ -102,7 +102,7 @@ Marcajele, notițele, evidențierile, progresul („Parcurs”) și ultima pozi�
 ## Decizii luate (cerințe ambigue)
 - Manifestul este în `docs/manifest.json`; `fisier` conține acum doar numele fișierului (nu mai are prefixul `docs/`).
 - Titlul din manifest nu mai conține numărul de ordine (acesta e în câmpul `ordine`).
-- Rutele sunt `#descrierea-postului`, `#bibliografie[/b01]`, `#interviu`, `#grile`, `#sinteza`, `#spete` și `#cautare?q=…`. Meniul are exact cele șase secțiuni; căutarea e un buton separat în antet.
+- Rutele sunt `#descrierea-postului`, `#bibliografie[/b01]`, `#interviu`, `#grile`, `#sinteza`, `#spete`, `#simulare` și `#cautare?q=…`. Căutarea e un buton separat în antet.
 - Cuprinsul se construiește din titlurile DOCX și din rândurile „Titlul/Capitolul/Secțiunea…”; rândurile din cuprinsul intern al DOCX-urilor (cu număr de pagină) sunt omise. Articolele nu intră în cuprins (sunt prea multe): folosește „Mergi la articolul…”.
 - Articolele cu indice se introduc ca `5^1`; numerele cu separator de mii (`1.166`) sau fără (`1166`) sunt acceptate.
 - Evidențierile pot acoperi mai multe paragrafe; se leagă de poziția textului, deci dacă schimbi conținutul unui DOCX, evidențierile care nu se mai potrivesc sunt ignorate (nu se pierd din export).
