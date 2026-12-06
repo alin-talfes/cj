@@ -2,7 +2,7 @@
 
 Platformă de învățare ca **site static** (HTML + CSS + JavaScript vanilla, fără backend și fără build), publicată prin GitHub Pages. Interfața este în limba română.
 
-Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză – întrebări deschise**, **Spețe probă scrisă**, **Simulare probă scrisă**. Banca de pregătire include 198 de subiecte: 120 itemi de grilă (110 cu variante A/B/C și 10 fără distractori în documentul-sursă), 74 întrebări deschise și 4 spețe, din 11 concursuri istorice (2021–2025) și două seturi suplimentare. Descrierea postului organizează cele patru documente ale concursului din decembrie 2026.
+Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză – întrebări deschise**, **Spețe probă scrisă**, **Simulare probă scrisă**. Banca de pregătire include 210 de subiecte: 120 itemi de grilă (110 cu variante A/B/C și 10 fără distractori în documentul-sursă), 84 întrebări deschise și 6 spețe, din 11 concursuri istorice (2021–2025) și trei seturi suplimentare. Descrierea postului organizează cele patru documente ale concursului din decembrie 2026.
 
 ## Rulare locală
 ```
@@ -108,3 +108,8 @@ Marcajele, notițele, evidențierile, progresul („Parcurs”) și ultima pozi�
 - Evidențierile pot acoperi mai multe paragrafe; se leagă de poziția textului, deci dacă schimbi conținutul unui DOCX, evidențierile care nu se mai potrivesc sunt ignorate (nu se pierd din export).
 - Căutarea globală cere ca toți termenii să apară în același paragraf; „fraza între ghilimele” trebuie să apară exact (fără diacritice/majuscule).
 - Textul actelor este afișat exact cum îl produce conversia DOCX; nu se modifică și nu se adaugă conținut juridic.
+
+
+## Extinderea bazei de subiecte (decembrie 2026)
+
+Au fost confruntate baza CSV și documentele SITE 1, SITE 2 și baremul ULACPP din 28.03.2025 cu banca existentă. Înregistrările duplicate au fost păstrate o singură dată. SITE 2 adaugă 12 întrebări deschise, cu punctajul maxim preluat din barem (9 puncte în total, plus 1 punct din oficiu). Au fost corectate clasificările ca speță pentru subiectele corespunzătoare din variantele din 13.07.2023 și 28.03.2025. Baremurile istorice nu constituie confirmări ale legislației în vigoare.
