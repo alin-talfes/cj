@@ -1,1 +1,14 @@
-
+[
+  { "titlu": "Legea 254", "fisier": "docs/1. Legea 254.docx" },
+  { "titlu": "HG 1518 org. fun. ANP integral", "fisier": "docs/2. HG 1518 org. fun. ANP integral.docx" },
+  { "titlu": "Codul civil", "fisier": "docs/3. Codul civil.docx" },
+  { "titlu": "Cod procedură civilă", "fisier": "docs/4. Cod procedură civilă.docx" },
+  { "titlu": "OUG 57 Codul administrativ Partea V Titlul I", "fisier": "docs/5. OUG 57 Codul administrativ Partea V Titlul I.docx" },
+  { "titlu": "Lege 554 contencios administrativ integral", "fisier": "docs/6. Lege 554 contencios administrativ integral.docx" },
+  { "titlu": "Lege 98 achiziții Cap. III, V - S2", "fisier": "docs/7. Lege 98 achiziții Cap. III, V - S2.docx" },
+  { "titlu": "Lege 101 remedii și căi de atac atribuire contracte achiziție Cap. III, IV, VI", "fisier": "docs/8. Lege 101 remedii și căi de atac atribuire contracte achiziție Cap. III, IV, VI.docx" },
+  { "titlu": "Lege 85 prevenire insolvență Titlul II Cap. I Sec 3, 4", "fisier": "docs/9. Lege 85 prevenire insolvență Titlul II Cap. I Sec 3, 4.docx" },
+  { "titlu": "Lege 514 consilier juridic integral", "fisier": "docs/10. Lege 514 consilier juridic integral.docx" },
+  { "titlu": "Legea 24 elaborare acte Cap. I, II, III, IV", "fisier": "docs/11. Legea 24 elaborare acte Cap. I, II, III, IV.docx" },
+  { "titlu": "Legea 145 integral", "fisier": "docs/12. Legea 145 integral.docx" }
+]
