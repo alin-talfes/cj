@@ -86,7 +86,7 @@
       try{
         const j=await CJ.Surse.json(S.fisier);if(!viu)return;elemente=Array.isArray(j.elemente)?j.elemente:[];
         const root=cont.querySelector('.modul-proba');
-        root.querySelector('.stare').outerHTML='<p class="subtitlu">'+elemente.length+' materiale din 11 concursuri (2021–2025). Răspunsurile sunt ascunse până când alegi să deschizi baremul.</p><label class="modul-cautare">Caută după enunț, articol sau concurs<input id="mod-q" type="search" placeholder="Ex.: art. 174, prescripție, competență…" autocomplete="off"></label><p class="mic" id="mod-count" aria-live="polite"></p><div id="mod-list"></div><p class="banca-nota">Materiale istorice extrase din bareme. Răspunsurile nu sunt certificate ca fiind conforme cu forma actuală a legislației.</p>';
+        root.querySelector('.stare').outerHTML='<p class="subtitlu">'+elemente.length+' materiale din 13 variante și seturi suplimentare. Răspunsurile sunt ascunse până când alegi să deschizi baremul.</p><label class="modul-cautare">Caută după enunț, articol sau concurs<input id="mod-q" type="search" placeholder="Ex.: art. 174, prescripție, competență…" autocomplete="off"></label><p class="mic" id="mod-count" aria-live="polite"></p><div id="mod-list"></div><p class="banca-nota">Materiale istorice extrase din bareme. Răspunsurile nu sunt certificate ca fiind conforme cu forma actuală a legislației.</p>';
         const q=root.querySelector('#mod-q');
         const draw=()=>{
           const term=U.foldFast(query.trim());
