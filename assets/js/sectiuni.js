@@ -69,16 +69,26 @@
     sinteza:{titlu:'Sinteză probă scrisă',sub:'Întrebări deschise',fisier:'data/sinteza.json'},
     spete:{titlu:'Spețe probă scrisă',fisier:'data/spete.json'}
   };
-  const randeaza=el=>'<article class="card-simplu"><h2>'+esc(el.titlu||'')+'</h2>'+String(el.text||'').split(/\n{2,}/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</article>';
+  const randeaza=el=>'<article class="card-simplu"><h2>'+esc(el.titlu||'')+'</h2>'+(el.sursa?'<p class="modul-sursa">'+esc(el.sursa)+'</p>':'')+String(el.text||'').split(/\n{2,}/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+'</article>';
   function randare(cont,P,sub,id){
-    const S=SECTIUNI[id];let viu=true;
+    const S=SECTIUNI[id];let viu=true,elemente=[],query='';
     if(S.randare)return S.randare(cont,P,sub);
     async function porneste(){
-      cont.innerHTML='<section class="pagina"><h1 tabindex="-1">'+esc(S.titlu)+'</h1>'+(S.sub?'<p class="subtitlu">'+esc(S.sub)+'</p>':'')+'<p class="stare incarca" role="status">Se încarcă…</p></section>';
+      cont.innerHTML='<section class="pagina modul-proba"><h1 tabindex="-1">'+esc(S.titlu)+'</h1>'+(S.sub?'<p class="subtitlu">'+esc(S.sub)+'</p>':'')+'<p class="stare incarca" role="status">Se încarcă…</p></section>';
       let j;try{j=await CJ.Surse.json(S.fisier)}catch(e){if(viu)U.eroare(cont,'Conținutul nu a putut fi încărcat: '+e.message,porneste);return}
       if(!viu)return;
-      const el=j&&Array.isArray(j.elemente)?j.elemente:[];
-      cont.querySelector('.stare').outerHTML=el.length?el.map(randeaza).join(''):U.goala('În curând','Conținutul va fi adăugat în curând.');
+      elemente=j&&Array.isArray(j.elemente)?j.elemente:[];
+      const root=cont.querySelector('.modul-proba');
+      root.querySelector('.stare').outerHTML='<p class="subtitlu">'+elemente.length+' materiale disponibile. Folosește căutarea pentru a filtra după termen, articol sau subiect.</p><label class="modul-cautare">Caută în materiale<input id="mod-q" type="search" placeholder="Ex.: art. 174, prescripție, competență…" autocomplete="off"></label><p class="mic" id="mod-count" aria-live="polite"></p><div id="mod-list"></div>';
+      const q=root.querySelector('#mod-q');
+      const draw=()=>{
+        const term=U.foldFast(query.trim());
+        const filtered=elemente.filter(x=>!term||U.foldFast([x.titlu,x.text,x.sursa].join(' ')).includes(term));
+        root.querySelector('#mod-count').textContent=filtered.length+' din '+elemente.length+' materiale afișate';
+        root.querySelector('#mod-list').innerHTML=filtered.length?filtered.map(randeaza).join(''):U.goala('Niciun rezultat','Modifică termenul de căutare.');
+      };
+      q.addEventListener('input',()=>{query=q.value;draw()});
+      draw();
     }
     porneste();return{destroy(){viu=false}};
   }
