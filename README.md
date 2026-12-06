@@ -2,7 +2,7 @@
 
 Platformă de învățare ca **site static** (HTML + CSS + JavaScript vanilla, fără backend și fără build), publicată prin GitHub Pages. Interfața este în limba română.
 
-Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză probă scrisă (întrebări deschise)**, **Spețe probă scrisă**. Funcționale acum: Descrierea postului (structura și mecanismul; conținutul se adaugă ulterior) și Bibliografia. Celelalte patru afișează „În curând”.
+Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză – întrebări deschise**, **Spețe probă scrisă**, **Simulare probă scrisă**. Banca istorică include 177 de subiecte extrase din 11 concursuri (2021–2025): 110 grile, 63 întrebări deschise și 4 spețe. Descrierea postului organizează cele patru documente ale concursului din decembrie 2026.
 
 ## Rulare locală
 ```
@@ -40,7 +40,7 @@ assets/js/app.js           antet, meniu hamburger, temă, date personale
 vendor/mammoth.browser.min.js   conversie DOCX → HTML (local, fără CDN)
 docs/*.docx + docs/manifest.json      actele normative (nemodificate)
 docs/postul/ + manifest.json          DOCX opțional pentru Descrierea postului
-data/*.json                conținutul secțiunilor
+data/*.json                conținutul secțiunilor și banca de subiecte
 tools/generate-manifest.py generatorul de manifest
 ```
 
@@ -83,8 +83,18 @@ Dacă JSON-ul este invalid, pagina afișează un mesaj cu fișierul și eroarea 
 
 Ambele surse folosesc același cititor: cuprins lateral, dimensiune text, mod luminos/întunecat, căutare în pagină, marcaje, notițe, evidențieri și bifa „Parcurs”. Căutarea globală include secțiunea imediat ce are conținut.
 
-## Celelalte secțiuni (`data/*.json`)
-`interviu.json`, `grile.json`, `sinteza.json`, `spete.json` au forma `{ "versiune": 1, "elemente": [] }`. Cât `elemente` e gol → „În curând”. Randatorul implicit afișează elemente de forma `{ "titlu": "...", "text": "..." }` (paragrafele se separă cu o linie goală). Pentru o structură specifică (grile cu variante, spețe cu cerință/rezolvare), definește `randeaza` în `SECTIUNI[id]` din `assets/js/sectiuni.js` — restul aplicației nu se modifică.
+## Banca de subiecte și simulatorul
+
+- `data/grile.json`: 110 grile, cu variantele de răspuns și cheia din barem acolo unde este disponibilă.
+- `data/sinteza.json`: 63 întrebări deschise, cu răspunsurile reproduse din baremele istorice.
+- `data/spete.json`: 4 spețe, cu enunț și reperele/baremul disponibil.
+- `data/variante.json`: 11 variante de concurs și identificatorii subiectelor în ordinea sursei.
+
+Secțiunile de categorie au căutare după enunț, articol și concurs și țin baremul ascuns până la deschidere. Ruta `#simulare` permite selectarea unei variante istorice, cronometrare de 180 de minute, salvarea locală a răspunsurilor, predare și afișarea rezultatului. Grilele cu cheie sunt corectate automat. Răspunsurile deschise și spețele sunt autoevaluate de candidat prin compararea cu baremul; aplicația nu pretinde că poate nota automat răspunsuri juridice libere.
+
+Varianta BAGR din 13.07.2023 este disponibilă pentru rezolvare, dar punctajele individuale lipsesc din matricea sursă, astfel că nu se calculează o notă finală pentru aceasta. Durata de 180 de minute este setarea simulatorului; verifică anunțul original pentru durata și condițiile fiecărei probe.
+
+**Limită documentară:** banca provine din `matrice_subiecte_concurs_cons_juridic.xlsx`, cu transcriere și clasificare extrase automat. Răspunsurile sunt istorice și nu au fost validate automat față de legislația actuală. O întrebare anulată în baremul-sursă este marcată și primește punctajul aferent tuturor candidaților.
 
 ## Date personale
 Marcajele, notițele, evidențierile, progresul („Parcurs”) și ultima poziție de citire sunt în `localStorage`, pe fiecare dispozitiv. **Antet → Date personale** exportă/importă un fișier JSON. Importul **înlocuiește** datele din browser (cere confirmare).
