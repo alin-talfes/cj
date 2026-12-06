@@ -366,6 +366,63 @@
       "punctajComplet": true,
       "punctajDinOficiu": 1,
       "durataMinute": 180
+    },
+    {
+      "id": "v12",
+      "titlu": "Set suplimentar – 9 subiecte deschise (Subiecte_si_grila_Of_Consilier_Juridic_1)",
+      "data": null,
+      "an": null,
+      "itemIds": [
+        "q178",
+        "q179",
+        "q180",
+        "q181",
+        "q182",
+        "q183",
+        "q184",
+        "q185",
+        "q186"
+      ],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 9,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180,
+      "nota": "Documentul indică explicit maximum 3 ore și 1 punct din oficiu."
+    },
+    {
+      "id": "v13",
+      "titlu": "Set suplimentar – grila de corectare cu 10 itemi și 2 întrebări deschise",
+      "data": null,
+      "an": null,
+      "itemIds": [
+        "q187",
+        "q188",
+        "q189",
+        "q190",
+        "q191",
+        "q192",
+        "q193",
+        "q194",
+        "q195",
+        "q196",
+        "q197",
+        "q198"
+      ],
+      "counts": {
+        "Grilă": 10,
+        "Deschis": 2,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180,
+      "nota": "Pentru cei 10 itemi marcați drept grile, documentul conține numai răspunsul corect, fără variantele greșite; simulatorul îi tratează ca răspunsuri scurte și autoevaluare."
     }
   ]
 }
