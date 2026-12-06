@@ -77,7 +77,7 @@
     const opts=tip==='Grilă'&&x.options?.length?'<div class="banca-options">'+x.options.map(o=>'<div class="banca-option"><strong>'+o.key.toUpperCase()+')</strong> '+br(o.text)+'</div>').join('')+'</div>':'';
     const noChoices=tip==='Grilă'&&!x.options?.length?'<p class="mic">Documentul-sursă conține răspunsul corect, dar nu include variantele greșite; exersează itemul ca răspuns scurt.</p>':'';
     const details='<details class="banca-answer"><summary>Arată răspunsul din barem</summary><div>'+br(x.answer||'Baremul nu conține un răspuns în extrasul disponibil.')+'</div>'+(x.correct?'<p class="mic">Variantă indicată în barem: '+x.correct.toUpperCase()+'</p>':'')+'</details>';
-    return '<article class="card-simplu banca-card"><h2>'+esc(x.label||'Subiect')+'</h2>'+meta+'<div class="banca-prompt">'+br(x.prompt)+'</div>'+opts+noChoices+details+'</article>';
+    return '<article class="card-simplu banca-card"><h2>'+esc(x.label||'Subiect')+'</h2>'+meta+'<div class="banca-prompt">'+br(x.prompt)+'</div>'+(x.nota?'<p class="banca-nota-item">'+br(x.nota)+'</p>':'')+opts+noChoices+details+'</article>';
   }
   function randareBanca(cont,id){
     const S=SECTIUNI[id];let viu=true,elemente=[],query='';
@@ -163,6 +163,7 @@
         }
       }
       const typeLabel=x.type==='Grilă'&&!x.options?.length?'Grilă · răspuns scurt':x.type;
+      if(x.nota)body='<p class="sim-warning">'+br(x.nota)+'</p>'+body;
       return '<article class="sim-question" id="q-'+esc(x.id)+'"><header><span>'+esc(x.label)+'</span><span>'+esc(typeLabel)+' · '+(x.points===null?'punctaj nedisponibil':p.toFixed(2)+' p.')+'</span></header><div class="sim-prompt">'+br(x.prompt)+'</div><div class="sim-body">'+body+'</div></article>';
     }
     function renderExam(){
