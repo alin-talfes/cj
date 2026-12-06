@@ -242,3 +242,60 @@ body{min-width:320px}
 .modul-proba .card-simplu p{line-height:1.65;overflow-wrap:anywhere}
 .modul-proba .card-simplu p:last-child{margin-bottom:0}
 .modul-sursa{font-size:.82rem;color:var(--tx2);font-weight:600}
+
+/* Banca integrală de subiecte și simulatorul probei scrise */
+.banca-card{margin:.85rem 0;padding:1rem 1.15rem}
+.banca-card h2{font:650 1.02rem/1.45 var(--sans);margin:.1rem 0 .45rem}
+.banca-meta{display:flex;flex-wrap:wrap;gap:.35rem .8rem;color:var(--tx2);font-size:.78rem;margin-bottom:.75rem}
+.banca-prompt{line-height:1.7;overflow-wrap:anywhere}
+.banca-options{display:grid;gap:.45rem;margin:.9rem 0}
+.banca-option{padding:.65rem .75rem;border:1px solid var(--bord);border-radius:7px;background:var(--bg);line-height:1.55}
+.banca-option strong{color:var(--acc)}
+.banca-answer,.sim-model{margin-top:.9rem;border-top:1px solid var(--bord);padding-top:.6rem}
+.banca-answer summary,.sim-model summary{min-height:42px;display:flex;align-items:center;color:var(--acc);font-weight:650;cursor:pointer}
+.banca-answer>div,.sim-model>div{padding:.65rem 0;line-height:1.65;overflow-wrap:anywhere}
+.banca-nota{margin-top:1.2rem;padding:.75rem 1rem;background:var(--sup2);border-radius:8px;color:var(--tx2);font-size:.85rem}
+.simulator{max-width:1000px}
+.sim-setup{max-width:780px;padding:1rem 1.1rem;background:var(--sup);border:1px solid var(--bord);border-radius:12px}
+.sim-setup>label{display:flex;flex-direction:column;gap:.4rem;font-weight:650}
+.sim-setup select{width:100%;min-height:48px;padding:.55rem .7rem;border:1px solid var(--bord);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+.sim-summary{margin:1rem 0;padding:.85rem 1rem;background:var(--sup2);border-radius:8px}
+.sim-summary p{margin:.3rem 0;line-height:1.55}
+.sim-warning{padding:.65rem .8rem;border-left:4px solid var(--focus);background:var(--sup2);border-radius:5px}
+.sim-instructions{max-width:780px;margin:1.2rem 0;padding:.9rem 1.1rem;border:1px solid var(--bord);border-radius:10px;background:var(--sup)}
+.sim-instructions h2{font:650 1.08rem var(--sans);margin:.1rem 0 .6rem}
+.sim-instructions ul{padding-left:1.2rem;margin:.4rem 0}
+.sim-instructions li{margin:.4rem 0}
+.sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.8rem}
+.sim-head h1{margin:.1rem 0 .5rem}
+.sim-clock{position:sticky;top:.7rem;z-index:5;flex:0 0 auto;min-width:145px;padding:.65rem .85rem;text-align:center;border:1px solid var(--bord);border-radius:10px;background:var(--sup);box-shadow:var(--shadow-ui)}
+.sim-clock span{display:block;color:var(--tx2);font-size:.76rem}
+.sim-clock strong{display:block;font:750 1.35rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.sim-status{padding:.65rem .85rem;border-radius:8px;background:var(--sup2);font-size:.9rem}
+.sim-progress{margin:.7rem 0;color:var(--tx2);font-size:.85rem}
+.sim-question{margin:1rem 0;padding:1rem 1.1rem;background:var(--sup);border:1px solid var(--bord);border-radius:10px;box-shadow:var(--shadow-ui);scroll-margin-top:1rem}
+.sim-question>header{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.75rem;color:var(--tx2);font-size:.8rem;font-weight:650}
+.sim-prompt{line-height:1.7;overflow-wrap:anywhere}
+.sim-body{margin-top:.8rem}
+.sim-option{display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .75rem;margin:.45rem 0;border:1px solid var(--bord);border-radius:8px;background:var(--bg);cursor:pointer;line-height:1.55}
+.sim-option:has(input:checked){border-color:var(--acc);background:var(--sup2)}
+.sim-option input{flex:0 0 auto;width:18px;height:18px;margin-top:.18rem;accent-color:var(--acc)}
+.sim-answer-label,.sim-score{display:flex;flex-direction:column;gap:.4rem;margin:.8rem 0;font-weight:650;font-size:.9rem}
+.sim-answer-label textarea{width:100%;min-height:130px;padding:.7rem .8rem;border:1px solid var(--bord);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;line-height:1.55;resize:vertical}
+.sim-answer-label textarea[readonly]{background:var(--sup2)}
+.sim-score input{width:150px;min-height:42px;padding:.45rem .6rem;border:1px solid var(--bord);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+.sim-feedback{padding:.55rem .75rem;margin:.65rem 0;background:var(--sup2);border-radius:7px;font-weight:650}
+.sim-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.2rem 0}
+.sim-result{margin:1.2rem 0;padding:1rem 1.1rem;border:2px solid var(--acc);border-radius:10px;background:var(--sup)}
+.sim-result h2{font:700 1.2rem var(--sans);margin:.1rem 0 .5rem}
+.sim-total{font-size:1.35rem;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+ .banca-card{padding:.85rem}
+ .sim-head{display:block}
+ .sim-clock{position:sticky;top:.4rem;display:flex;justify-content:space-between;align-items:center;margin:.75rem 0;min-width:0;padding:.45rem .75rem}
+ .sim-clock span,.sim-clock strong{display:inline}
+ .sim-clock strong{font-size:1.15rem}
+ .sim-question{padding:.85rem}
+ .sim-option{padding:.65rem}
+ .sim-actions .btn{width:100%}
+}
