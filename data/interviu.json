@@ -1,1 +1,8 @@
-{ "versiune": 1, "elemente": [] }
+{
+  "versiune": 1,
+  "continut": [
+    "data/interviu-core.json.gz",
+    "data/interviu-variante.json.gz"
+  ],
+  "descriere": "Ghid de interviu cu 24 de spețe, cinci variante cu 60 de spețe, cerințe psihoprofesionale și metodologie."
+}
