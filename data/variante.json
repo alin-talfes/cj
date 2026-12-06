@@ -1,0 +1,194 @@
+{
+  "versiune": 1,
+  "provenienta": "Matricea subiectelor 2021–2025 furnizată de utilizator. Durata de 180 minute este setarea simulatorului; se verifică anunțul fiecărei variante.",
+  "variante": [
+    {
+      "id": "v01",
+      "titlu": "Penitenciarul București Rahova – 01.04.2021 – Varianta 1",
+      "data": "01.04.2021",
+      "an": 2021,
+      "itemIds": [
+        "q001",
+        "q002",
+        "q003",
+        "q004",
+        "q005",
+        "q006",
+        "q007",
+        "q008",
+        "q009",
+        "q010"
+      ],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 10,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v02",
+      "titlu": "Penitenciarul București Rahova – 09.02.2022 – Varianta 1",
+      "data": "09.02.2022",
+      "an": 2022,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 9,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v03",
+      "titlu": "Penitenciarul București Rahova – 11.04.2022 – Varianta 1",
+      "data": "11.04.2022",
+      "an": 2022,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 8,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v04",
+      "titlu": "Penitenciarul București Rahova – 22.06.2022 – Varianta 2",
+      "data": "22.06.2022",
+      "an": 2022,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 10,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v05",
+      "titlu": "Baza de Aprovizionare, Gospodărire și Reparații București – 17.02.2023 – Varianta 2",
+      "data": "17.02.2023",
+      "an": 2023,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 12,
+        "Deschis": 2,
+        "Speță": 1
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v06",
+      "titlu": "Baza de Aprovizionare, Gospodărire și Reparații București – 13.07.2023 – Varianta 2",
+      "data": "13.07.2023",
+      "an": 2023,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 20,
+        "Deschis": 5,
+        "Speță": 0
+      },
+      "punctajSubiecte": null,
+      "punctajComplet": false,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180,
+      "nota": "Punctajele individuale nu sunt disponibile în matricea sursă; simularea se poate parcurge, dar nu se calculează nota oficială."
+    },
+    {
+      "id": "v07",
+      "titlu": "Penitenciarul Vaslui – 22.11.2023 – Varianta 2 (grilă)",
+      "data": "22.11.2023",
+      "an": 2023,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 30,
+        "Deschis": 0,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v08",
+      "titlu": "Penitenciarul Gherla – 19.04.2024",
+      "data": "19.04.2024",
+      "an": 2024,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 0,
+        "Deschis": 10,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v09",
+      "titlu": "Baza de Aprovizionare, Gospodărire și Reparații București – 10.07.2024 – Varianta 2",
+      "data": "10.07.2024",
+      "an": 2024,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 20,
+        "Deschis": 3,
+        "Speță": 1
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v10",
+      "titlu": "Unitatea de Logistică și Achiziții Centralizate a Poliției Penitenciare – 28.03.2025 – Varianta 2",
+      "data": "28.03.2025",
+      "an": 2025,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 20,
+        "Deschis": 4,
+        "Speță": 0
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    },
+    {
+      "id": "v11",
+      "titlu": "Penitenciarul Drobeta-Turnu Severin – 09.05.2025 – Varianta 1",
+      "data": "09.05.2025",
+      "an": 2025,
+      "itemIds": [],
+      "counts": {
+        "Grilă": 8,
+        "Deschis": 2,
+        "Speță": 2
+      },
+      "punctajSubiecte": 9,
+      "punctajComplet": true,
+      "punctajDinOficiu": 1,
+      "durataMinute": 180
+    }
+  ]
+}
