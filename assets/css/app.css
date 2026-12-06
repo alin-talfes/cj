@@ -143,3 +143,67 @@ mark.sr.cur{background:var(--markcur);outline:2px solid var(--markcur)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.top,.cit-bars,.cit-side,.sus,.selbar,.ab{display:none!important}.cit-body{display:block}}
+
+
+/* Finisare UI/UX: ierarhie vizuală, stări interactive și adaptare mobilă */
+:root{--radius-ui:10px;--shadow-ui:0 2px 10px rgba(20,35,55,.06)}
+body{min-width:320px}
+.top{box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.btn,.btn-top,.card,.progres,.card-simplu,.goala,.dlg{border-radius:var(--radius-ui)}
+.btn,.btn-top{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.card,.progres,.card-simplu{box-shadow:var(--shadow-ui)}
+.card{overflow:hidden}
+.card-main{align-items:flex-start}
+.card-main:focus-visible,.rez a:focus-visible,.toc a:focus-visible{outline-offset:-3px}
+.card-act{border-left:1px solid var(--bord)}
+.pagina{padding-top:clamp(1.25rem,3vw,2rem)}
+.pagina>h1{margin-bottom:.8rem}
+.progres strong{font-size:1.05rem}
+.cit-head{padding-top:clamp(.75rem,2vw,1.25rem)}
+.cit-bars{box-shadow:0 3px 8px rgba(0,0,0,.045)}
+.cit-doc{line-height:1.78}
+.cit-doc p{max-width:75ch}
+.cit-doc table{min-width:100%}
+.cit-doc td,.cit-doc th{min-width:5rem}
+.toc a{border-radius:6px}
+.toc a:hover{color:var(--acc)}
+#toast{padding:.8rem 1.1rem;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+:root[data-tema=dark] .card,
+:root[data-tema=dark] .progres,
+:root[data-tema=dark] .card-simplu{box-shadow:0 2px 12px rgba(0,0,0,.18)}
+:root[data-tema=dark] .cit-bars{box-shadow:0 3px 10px rgba(0,0,0,.2)}
+@media(max-width:700px){
+  .top-in{gap:.55rem;padding-left:.75rem;padding-right:.75rem}
+  .brand-a{font-size:.94rem}
+  .pagina{padding:1.1rem .85rem 3rem}
+  .pagina h1,.cit-head h1{font-size:1.48rem}
+  .card{display:block}
+  .card-main{padding:.85rem .8rem}
+  .card-act{border-left:0;border-top:1px solid var(--bord);padding:.35rem .8rem}
+  .card-act .btn{flex:1}
+  .cit-head{padding-left:.85rem;padding-right:.85rem}
+  .cit-tools,.cit-find{padding:.4rem .75rem}
+  .cit-tools>.btn{flex:1}
+  .cit-body{padding:0 .85rem}
+  .cit-doc{font-size:var(--fs,18px);padding-top:1rem}
+  .art{padding-right:5.25rem}
+  .selbar{gap:.3rem;padding-left:.45rem;padding-right:.45rem}
+  .selbar .btn{padding:.35rem .55rem}
+  .cautare{align-items:stretch}
+  .cautare .btn{min-width:5.25rem}
+}
+@media(max-width:420px){
+  .brand{max-width:145px}
+  .burger{padding:.35rem .65rem}
+  .acte .btn-top{flex:1 1 100%}
+  .cit-tools>.btn{font-size:.88rem;padding:.35rem .55rem}
+  .cit-find form{width:100%}
+  .cit-find form input{min-width:0}
+  .cautare{flex-direction:column}
+  .cautare .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn-top{transition:none}
+}
