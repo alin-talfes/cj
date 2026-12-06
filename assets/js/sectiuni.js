@@ -109,18 +109,17 @@
     function stats(){
       const items=itemList();let auto=0,manual=0,manualMax=0,manualDone=true,answered=0,by={Grilă:{score:0,max:0},Deschis:{score:0,max:0},Speță:{score:0,max:0}};
       for(const x of items){
-        const p=Number(x.points)||0;by[x.type].max+=p;
+        const known=x.points!==null&&Number.isFinite(Number(x.points)),p=known?Number(x.points):0;
+        by[x.type].max+=p;
         if(x.type==='Grilă'&&x.annulled){auto+=p;by[x.type].score+=p;answered++;}
         else if(x.type==='Grilă'&&x.correct){const ok=session.answers[x.id]===x.correct;const val=ok?p:0;auto+=val;by[x.type].score+=val;if(session.answers[x.id])answered++;}
         else{
-          manualMax+=p;
-          const val=session.scores&&session.scores[x.id]!==undefined&&session.scores[x.id]!==''?Number(session.scores[x.id]):null;
-          if(val===null||!Number.isFinite(val)){manualDone=false;}else{manual+=Math.max(0,Math.min(p,val));by[x.type].score+=Math.max(0,Math.min(p,val));}
+          if(known){
+            manualMax+=p;
+            const val=session.scores&&session.scores[x.id]!==undefined&&session.scores[x.id]!==''?Number(session.scores[x.id]):null;
+            if(val===null||!Number.isFinite(val)){manualDone=false;}else{const awarded=Math.max(0,Math.min(p,val));manual+=awarded;by[x.type].score+=awarded;}
+          }
           if(session.answers[x.id]&&String(session.answers[x.id]).trim())answered++;
-        }
-        if(x.type==='Grilă'&&(!x.correct&&!x.annulled)){
-          manualMax+=p;const val=session.scores&&session.scores[x.id]!==undefined&&session.scores[x.id]!==''?Number(session.scores[x.id]):null;
-          if(val===null||!Number.isFinite(val))manualDone=false;else{manual+=Math.max(0,Math.min(p,val));by[x.type].score+=Math.max(0,Math.min(p,val));}
         }
       }
       const bonus=Number(variants.find(x=>x.id===session.variantId)?.punctajDinOficiu)||0;
@@ -128,8 +127,9 @@
       return{items,auto,manual,manualMax,manualDone,answered,by,bonus,max,total:bonus+auto+manual};
     }
     function resultHTML(){
-      const s=stats(),score=s.total;
-      return '<section class="sim-result" id="sim-result"><h2>Rezultatul simulării</h2><p class="sim-total">'+(s.manualDone?score.toFixed(2):score.toFixed(2)+' + autoevaluare necompletată')+' / '+(s.max).toFixed(2)+' puncte</p><p>Din oficiu: '+s.bonus.toFixed(2)+' · Grile automat: '+s.by.Grilă.score.toFixed(2)+' / '+s.by.Grilă.max.toFixed(2)+' · Întrebări deschise autoevaluate: '+s.by.Deschis.score.toFixed(2)+' / '+s.by.Deschis.max.toFixed(2)+' · Spețe autoevaluate: '+s.by.Speță.score.toFixed(2)+' / '+s.by.Speță.max.toFixed(2)+'</p><p class="mic">'+(s.manualDone?'Punctajul final include autoevaluarea introdusă de candidat.':'Completează punctajul de autoevaluare pentru toate răspunsurile deschise și spețe pentru a obține nota finală.')+'</p></section>';
+      const s=stats(),v=variants.find(x=>x.id===session.variantId),score=s.total;
+      const total=v&&v.punctajComplet?(s.manualDone?score.toFixed(2)+' / '+s.max.toFixed(2):score.toFixed(2)+' + autoevaluare necompletată / '+s.max.toFixed(2)):'Nota finală nu poate fi calculată: baremul-sursă nu precizează punctajele tuturor subiectelor.';
+      return '<section class="sim-result" id="sim-result"><h2>Rezultatul simulării</h2><p class="sim-total">'+total+'</p><p>Din oficiu: '+s.bonus.toFixed(2)+' · Grile: '+s.by.Grilă.score.toFixed(2)+' / '+s.by.Grilă.max.toFixed(2)+' · Întrebări deschise autoevaluate: '+s.by.Deschis.score.toFixed(2)+' / '+s.by.Deschis.max.toFixed(2)+' · Spețe autoevaluate: '+s.by.Speță.score.toFixed(2)+' / '+s.by.Speță.max.toFixed(2)+'</p><p class="mic">'+(v&&v.punctajComplet?(s.manualDone?'Punctajul final include autoevaluarea introdusă de candidat.':'Completează punctajul de autoevaluare pentru toate răspunsurile deschise și spețe pentru a obține nota finală.'):'Punctajul parțial afișat nu reprezintă o notă finală și nu trebuie comparat cu baremul de 10 puncte.')+'</p></section>';
     }
     function renderSetup(){
       if(timer){clearInterval(timer);timer=null;}
