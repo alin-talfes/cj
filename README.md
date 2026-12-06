@@ -1,1 +1,100 @@
-# cj
+# Pregătire concurs — Ofițer consilier juridic (ANP)
+
+Platformă de învățare ca **site static** (HTML + CSS + JavaScript vanilla, fără backend și fără build), publicată prin GitHub Pages. Interfața este în limba română.
+
+Secțiuni (în ordinea din meniu): **Descrierea postului**, **Bibliografie**, **Interviu**, **Grile probă scrisă**, **Sinteză probă scrisă (întrebări deschise)**, **Spețe probă scrisă**. Funcționale acum: Descrierea postului (structura și mecanismul; conținutul se adaugă ulterior) și Bibliografia. Celelalte patru afișează „În curând”.
+
+## Rulare locală
+```
+python -m http.server 8000
+```
+Apoi deschide `http://localhost:8000/`. (Nu merge prin `file://`: browserul blochează `fetch` și verificarea parolei.)
+
+## Activare GitHub Pages
+Settings → Pages → *Build and deployment* → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save. Site-ul apare la `https://alin-talfes.github.io/cj/`. Toate căile din aplicație sunt relative, deci funcționează în subfolderul `/cj/`.
+
+## Protecția prin parolă — limite
+Parola este o **barieră ușoară, pe client**. În cod se află doar hash-ul SHA-256 (nu parola). Totuși:
+- fișierele din `docs/`, `data/` și codul rămân accesibile public prin URL direct pe GitHub Pages;
+- o parolă numerică scurtă poate fi aflată prin încercări din hash-ul public;
+- `noindex` și `robots.txt` descurajează indexarea, dar nu o garantează.
+
+Dacă documentele trebuie cu adevărat protejate, hostează-le într-un repo privat/serviciu cu autentificare reală. Pentru a schimba parola: calculează SHA-256 al noii parole (ex. `printf %s "parola" | sha256sum`) și înlocuiește constanta `HASH` din `assets/js/auth.js`. Sesiunea se păstrează în `localStorage` (`cj_auth`); butonul „Ieșire” o șterge.
+
+## Structura
+```
+index.html                 ecranul de parolă + cadrul aplicației
+assets/css/baza.css        teme + ecran de parolă (singurul CSS încărcat înainte de login)
+assets/css/app.css         restul stilurilor (încărcat după login)
+assets/js/stocare.js       localStorage: preferințe, date personale, export/import
+assets/js/auth.js          parola (hash SHA-256), token de sesiune, încărcarea restului aplicației
+assets/js/util.js          normalizare fără diacritice, blocuri, articole, cuprins, evidențiere
+assets/js/surse.js         manifest, conversie DOCX (mammoth.js), cache în memorie
+assets/js/cititor.js       cititorul (reutilizat pentru bibliografie ȘI pentru Descrierea postului)
+assets/js/cautare.js       căutarea globală (index în memorie)
+assets/js/bibliografie.js  lista actelor, progres, „Marcajele mele”
+assets/js/postul.js        Descrierea postului (JSON + DOCX)
+assets/js/sectiuni.js      secțiunile „În curând” (citesc data/*.json)
+assets/js/router.js        rute pe hash, ultima secțiune vizitată
+assets/js/app.js           antet, meniu hamburger, temă, date personale
+vendor/mammoth.browser.min.js   conversie DOCX → HTML (local, fără CDN)
+docs/*.docx + docs/manifest.json      actele normative (nemodificate)
+docs/postul/ + manifest.json          DOCX opțional pentru Descrierea postului
+data/*.json                conținutul secțiunilor
+tools/generate-manifest.py generatorul de manifest
+```
+
+## Adăugarea de documente în Bibliografie
+1. Pune fișierul `.docx` în `docs/` (prefixează cu numărul de ordine: `13. Lege nouă.docx`).
+2. Rulează `python tools/generate-manifest.py`. Scriptul regenerează `docs/manifest.json` și `docs/postul/manifest.json` din conținutul folderelor și păstrează câmpul `descriere` completat manual.
+3. Fă commit și push.
+
+Câmpuri din manifest: `id` (`b01`…), `ordine`, `titlu` (curat, fără extensie și fără numărul de ordine), `fisier` (**numele exact**, fără cale; URL-ul se codifică cu `encodeURIComponent`), `parti` (dedus din nume: „Cap. III, V - S2”, „integral” etc., afișat pe card ca să fie clar ce părți intră în bibliografie) și `descriere` (opțional, se completează manual în JSON).
+
+## Descrierea postului — cum adaugi conținut
+Sursele sunt două; dacă există ambele, se afișează **întâi JSON-ul, apoi documentul**. Cât timp nu există niciuna, pagina arată „Informațiile vor fi adăugate în curând”.
+
+**A. `data/descrierea-postului.json`** — listă de blocuri (text simplu; HTML-ul este escapat):
+
+| `tip` | câmpuri |
+|---|---|
+| `titlu` | `text`, `nivel` (2–4, implicit 2) — apare în cuprins |
+| `paragraf` | `text` |
+| `lista` | `elemente` (listă de texte), `ordonata` (true/false) |
+| `tabel` | `antet` (listă), `randuri` (listă de liste) |
+| `atentionare` | `text`, `titlu` (opțional), `nivel` (`info` / `avertisment`) |
+| `link` | `text`, `url` (https://, mailto:, cale relativă sau #), `descriere` (opțional) |
+
+Exemplu minimal valid:
+```json
+{
+  "versiune": 1,
+  "blocuri": [
+    { "tip": "titlu", "text": "Atribuții", "nivel": 2 },
+    { "tip": "paragraf", "text": "Textul primului paragraf." },
+    { "tip": "lista", "ordonata": false, "elemente": ["Prima atribuție", "A doua atribuție"] },
+    { "tip": "atentionare", "nivel": "avertisment", "titlu": "Important", "text": "Verifică anunțul oficial." }
+  ]
+}
+```
+Dacă JSON-ul este invalid, pagina afișează un mesaj cu fișierul și eroarea (nu eșuează în tăcere).
+
+**B. DOCX în `docs/postul/`** — pune fișierul acolo, rulează `python tools/generate-manifest.py`, apoi commit. Se convertește cu mammoth.js, ca la bibliografie (la mai multe fișiere, fiecare primește un titlu).
+
+Ambele surse folosesc același cititor: cuprins lateral, dimensiune text, mod luminos/întunecat, căutare în pagină, marcaje, notițe, evidențieri și bifa „Parcurs”. Căutarea globală include secțiunea imediat ce are conținut.
+
+## Celelalte secțiuni (`data/*.json`)
+`interviu.json`, `grile.json`, `sinteza.json`, `spete.json` au forma `{ "versiune": 1, "elemente": [] }`. Cât `elemente` e gol → „În curând”. Randatorul implicit afișează elemente de forma `{ "titlu": "...", "text": "..." }` (paragrafele se separă cu o linie goală). Pentru o structură specifică (grile cu variante, spețe cu cerință/rezolvare), definește `randeaza` în `SECTIUNI[id]` din `assets/js/sectiuni.js` — restul aplicației nu se modifică.
+
+## Date personale
+Marcajele, notițele, evidențierile, progresul („Parcurs”) și ultima poziție de citire sunt în `localStorage`, pe fiecare dispozitiv. **Antet → Date personale** exportă/importă un fișier JSON. Importul **înlocuiește** datele din browser (cere confirmare).
+
+## Decizii luate (cerințe ambigue)
+- Manifestul este în `docs/manifest.json`; `fisier` conține acum doar numele fișierului (nu mai are prefixul `docs/`).
+- Titlul din manifest nu mai conține numărul de ordine (acesta e în câmpul `ordine`).
+- Rutele sunt `#descrierea-postului`, `#bibliografie[/b01]`, `#interviu`, `#grile`, `#sinteza`, `#spete` și `#cautare?q=…`. Meniul are exact cele șase secțiuni; căutarea e un buton separat în antet.
+- Cuprinsul se construiește din titlurile DOCX și din rândurile „Titlul/Capitolul/Secțiunea…”; rândurile din cuprinsul intern al DOCX-urilor (cu număr de pagină) sunt omise. Articolele nu intră în cuprins (sunt prea multe): folosește „Mergi la articolul…”.
+- Articolele cu indice se introduc ca `5^1`; numerele cu separator de mii (`1.166`) sau fără (`1166`) sunt acceptate.
+- Evidențierile pot acoperi mai multe paragrafe; se leagă de poziția textului, deci dacă schimbi conținutul unui DOCX, evidențierile care nu se mai potrivesc sunt ignorate (nu se pierd din export).
+- Căutarea globală cere ca toți termenii să apară în același paragraf; „fraza între ghilimele” trebuie să apară exact (fără diacritice/majuscule).
+- Textul actelor este afișat exact cum îl produce conversia DOCX; nu se modifică și nu se adaugă conținut juridic.

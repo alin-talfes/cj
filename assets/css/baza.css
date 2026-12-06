@@ -1,0 +1,22 @@
+/* Variabile de temă + ecranul de parolă (singurele stiluri încărcate înainte de autentificare) */
+:root{--bg:#f3f5f8;--sup:#fff;--sup2:#e9edf3;--tx:#1b2430;--tx2:#4a5668;--brand:#16304f;--brandtx:#fff;--acc:#245896;--acctx:#fff;--bord:#c9d2de;--focus:#c47f00;--ok:#1b6e45;--err:#a8231c;
+--mark:#ffe58a;--markcur:#ff9f43;--h0:#fff0a3;--h1:#c6efc9;--h2:#bcdcff;--h3:#ffd0dc;--hh:56px;--bars-h:52px;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;color-scheme:light}
+:root[data-tema=dark]{--bg:#0d131b;--sup:#151e2b;--sup2:#1d2939;--tx:#e5e9ef;--tx2:#a7b2c2;--brand:#09101a;--brandtx:#e5e9ef;--acc:#7db0f0;--acctx:#08111f;--bord:#2d3b4f;--focus:#ffc94a;--ok:#5fcf93;--err:#ff8c84;
+--mark:#6f5d0c;--markcur:#b4600b;--h0:#5c5210;--h1:#1f5a2b;--h2:#1f4b82;--h3:#7a2c45;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--sans)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sari{position:absolute;left:-999px;top:0;background:var(--brand);color:var(--brandtx);padding:.75rem 1rem;z-index:100}
+.sari:focus{left:0}
+#lock{min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--brand)}
+#lock[hidden]{display:none}
+#lock-form{background:var(--sup);width:100%;max-width:380px;padding:1.75rem;border-radius:6px;border-top:4px solid var(--acc)}
+#lock-form h1{font:600 1.35rem/1.3 var(--serif);margin:0 0 1.25rem;color:var(--tx)}
+#lock-form h1 span{display:block;font:500 .95rem var(--sans);color:var(--tx2);margin-top:.25rem}
+#lock-form label{display:block;font-weight:600;margin-bottom:.35rem}
+#lock-form input{width:100%;min-height:48px;padding:.5rem .75rem;font-size:1.1rem;border:1px solid var(--bord);border-radius:4px;background:var(--bg);color:var(--tx)}
+#lock-msg{min-height:1.5rem;margin:.5rem 0;color:var(--err);font-size:.95rem}
+#lock-btn{width:100%;min-height:48px;border:0;border-radius:4px;background:var(--brand);color:var(--brandtx);font:600 1rem var(--sans);cursor:pointer}
+#lock-btn:disabled{opacity:.6;cursor:wait}
