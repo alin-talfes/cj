@@ -14,12 +14,16 @@
   ['interviu','grile','sinteza','spete'].forEach(i=>VIEW[i]=(c,p,s)=>CJ.Sectiuni.randare(c,p,s,i));
   let cur=null,tok=0;
   function parse(){
-    const h=location.hash.replace(/^#/,''),[path,qs]=h.split('?'),[sec,sub]=path.split('/');
-    return{sec,sub:sub?decodeURIComponent(sub):null,params:Object.fromEntries(new URLSearchParams(qs||''))};
+    const h=location.hash.replace(/^#/,'');
+    const q=h.indexOf('?'),path=q<0?h:h.slice(0,q),qs=q<0?'':h.slice(q+1);
+    const slash=path.indexOf('/'),sec=slash<0?path:path.slice(0,slash),rawSub=slash<0?'':path.slice(slash+1);
+    let sub=null;
+    try{sub=rawSub?decodeURIComponent(rawSub):null}catch(e){sub='';}
+    return{sec,sub,params:Object.fromEntries(new URLSearchParams(qs))};
   }
   function ruteaza(){
     const r=parse();
-    if(!VIEW[r.sec]){const u=S.get(S.K.ultima,'');location.replace('#'+(MENIU.some(m=>m.id===u)?u:IMPLICIT));return}
+    if(!VIEW[r.sec]||r.sub===''){const u=S.get(S.K.ultima,'');location.replace('#'+(MENIU.some(m=>m.id===u)?u:IMPLICIT));return}
     const t=++tok,main=document.getElementById('main');
     if(cur&&cur.destroy)try{cur.destroy()}catch(e){console.error(e)}
     main.innerHTML='';
