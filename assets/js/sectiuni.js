@@ -75,8 +75,9 @@
   function cardBanca(x,tip){
     const meta='<div class="banca-meta"><span>'+esc(x.contest)+'</span><span>'+esc(x.label)+'</span><span>'+puncte(x.points)+'</span></div>';
     const opts=tip==='Grilă'&&x.options?.length?'<div class="banca-options">'+x.options.map(o=>'<div class="banca-option"><strong>'+o.key.toUpperCase()+')</strong> '+br(o.text)+'</div>').join('')+'</div>':'';
+    const noChoices=tip==='Grilă'&&!x.options?.length?'<p class="mic">Documentul-sursă conține răspunsul corect, dar nu include variantele greșite; exersează itemul ca răspuns scurt.</p>':'';
     const details='<details class="banca-answer"><summary>Arată răspunsul din barem</summary><div>'+br(x.answer||'Baremul nu conține un răspuns în extrasul disponibil.')+'</div>'+(x.correct?'<p class="mic">Variantă indicată în barem: '+x.correct.toUpperCase()+'</p>':'')+'</details>';
-    return '<article class="card-simplu banca-card"><h2>'+esc(x.label||'Subiect')+'</h2>'+meta+'<div class="banca-prompt">'+br(x.prompt)+'</div>'+opts+details+'</article>';
+    return '<article class="card-simplu banca-card"><h2>'+esc(x.label||'Subiect')+'</h2>'+meta+'<div class="banca-prompt">'+br(x.prompt)+'</div>'+opts+noChoices+details+'</article>';
   }
   function randareBanca(cont,id){
     const S=SECTIUNI[id];let viu=true,elemente=[],query='';
@@ -129,7 +130,7 @@
     function resultHTML(){
       const s=stats(),v=variants.find(x=>x.id===session.variantId),score=s.total;
       const total=v&&v.punctajComplet?(s.manualDone?score.toFixed(2)+' / '+s.max.toFixed(2):score.toFixed(2)+' + autoevaluare necompletată / '+s.max.toFixed(2)):'Nota finală nu poate fi calculată: baremul-sursă nu precizează punctajele tuturor subiectelor.';
-      return '<section class="sim-result" id="sim-result"><h2>Rezultatul simulării</h2><p class="sim-total">'+total+'</p><p>Din oficiu: '+s.bonus.toFixed(2)+' · Grile: '+s.by.Grilă.score.toFixed(2)+' / '+s.by.Grilă.max.toFixed(2)+' · Întrebări deschise autoevaluate: '+s.by.Deschis.score.toFixed(2)+' / '+s.by.Deschis.max.toFixed(2)+' · Spețe autoevaluate: '+s.by.Speță.score.toFixed(2)+' / '+s.by.Speță.max.toFixed(2)+'</p><p class="mic">'+(v&&v.punctajComplet?(s.manualDone?'Punctajul final include autoevaluarea introdusă de candidat.':'Completează punctajul de autoevaluare pentru toate răspunsurile deschise și spețe pentru a obține nota finală.'):'Punctajul parțial afișat nu reprezintă o notă finală și nu trebuie comparat cu baremul de 10 puncte.')+'</p></section>';
+      return '<section class="sim-result" id="sim-result"><h2>Rezultatul simulării</h2><p class="sim-total">'+total+'</p><p>Din oficiu: '+s.bonus.toFixed(2)+' · Grile (automat/manual): '+s.by.Grilă.score.toFixed(2)+' / '+s.by.Grilă.max.toFixed(2)+' · Întrebări deschise autoevaluate: '+s.by.Deschis.score.toFixed(2)+' / '+s.by.Deschis.max.toFixed(2)+' · Spețe autoevaluate: '+s.by.Speță.score.toFixed(2)+' / '+s.by.Speță.max.toFixed(2)+'</p><p class="mic">'+(v&&v.punctajComplet?(s.manualDone?'Punctajul final include autoevaluarea introdusă de candidat.':'Completează punctajul de autoevaluare pentru toate răspunsurile deschise și spețe pentru a obține nota finală.'):'Punctajul parțial afișat nu reprezintă o notă finală și nu trebuie comparat cu baremul de 10 puncte.')+'</p></section>';
     }
     function renderSetup(){
       if(timer){clearInterval(timer);timer=null;}
@@ -146,7 +147,7 @@
       const disabled=session.submitted?'disabled':'';
       const p=Number(x.points)||0;
       let body='';
-      if(x.type==='Grilă'){
+      if(x.type==='Grilă'&&x.options?.length){
         body=x.options.map(o=>'<label class="sim-option"><input type="radio" name="'+esc(x.id)+'" value="'+esc(o.key)+'" '+(session.answers[x.id]===o.key?'checked':'')+' '+disabled+'><span><strong>'+o.key.toUpperCase()+')</strong> '+br(o.text)+'</span></label>').join('');
         if(session.submitted){
           if(x.annulled)body+='<p class="sim-feedback">Item anulat în baremul-sursă: punctaj acordat tuturor candidaților.</p>';
@@ -161,7 +162,8 @@
           else body+='<p class="sim-warning">Punctajul individual nu este disponibil în sursa extrasă. Răspunsul se poate compara cu baremul, fără calcularea notei.</p>';
         }
       }
-      return '<article class="sim-question" id="q-'+esc(x.id)+'"><header><span>'+esc(x.label)+'</span><span>'+esc(x.type)+' · '+(x.points===null?'punctaj nedisponibil':p.toFixed(2)+' p.')+'</span></header><div class="sim-prompt">'+br(x.prompt)+'</div><div class="sim-body">'+body+'</div></article>';
+      const typeLabel=x.type==='Grilă'&&!x.options?.length?'Grilă · răspuns scurt':x.type;
+      return '<article class="sim-question" id="q-'+esc(x.id)+'"><header><span>'+esc(x.label)+'</span><span>'+esc(typeLabel)+' · '+(x.points===null?'punctaj nedisponibil':p.toFixed(2)+' p.')+'</span></header><div class="sim-prompt">'+br(x.prompt)+'</div><div class="sim-body">'+body+'</div></article>';
     }
     function renderExam(){
       const v=variants.find(x=>x.id===session.variantId),items=itemList();
